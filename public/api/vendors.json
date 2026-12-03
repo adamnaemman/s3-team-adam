@@ -23,13 +23,90 @@
       { "id": "2418711-m-3", "name": "Mochi Chocolate", "description": "Made by Original Matcha", "price": 28.00, "category": "Mochi", "available": true }
     ]
   },
+ {
+    "id": "2419467-nasi-kukus",
+    "name": "Nasi Kukus",
+    "location": "Jalan Rabung, Bukit Jelutong, Shah Alam, Selangor",
+    "openHours": "10:00 am - 10:00 pm",
+    "sortOrder": 2,
+    "ownerUid": "KDMcyp26qJY1f8r3j2JY1I4HkmR2",
+    "categories": ["Rice", "Drinks", "Sides"],
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2419467-nk-1",
+        "name": "Nasi Kukus Ayam Berempah",
+        "description": "steamed rice, spiced fried chicken, curry gravy, and sambal belacan",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2419467-nk-2",
+        "name": "Nasi Kukus Daging Kerutuk",
+        "description": "steamed rice served with rich beef kerutuk gravy and sambal belacan",
+        "price": 7.5,
+        "category": "Rice",
+        "available": false
+      },
+      {
+        "id": "2419467-nk-3",
+        "name": "Nasi Kukus Campur",
+        "description": "steamed rice with a combination of fried chicken, beef, and rich gravy",
+        "price": 10.0,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2419467-nk-4",
+        "name": "Teh O Ais",
+        "description": "iced black tea",
+        "price": 1.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2419467-nk-5",
+        "name": "Sirap Bandung",
+        "description": "rose syrup drink with condensed milk",
+        "price": 2.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2419467-nk-6",
+        "name": "Extra Sambal Belacan",
+        "description": "extra side of spicy sambal belacan",
+        "price": 0.5,
+        "category": "Sides",
+        "available": true
+      },
+      {
+        "id": "2419467-nk-7",
+        "name": "Lemak Bakar",
+        "description": "grilled beef fat served as a rich side dish",
+        "price": 3.0,
+        "category": "Sides",
+        "available": true
+      },
+      {
+        "id": "2419467-nk-8",
+        "name": "Keropok Keping",
+        "description": "crispy fish crackers",
+        "price": 1.5,
+        "category": "Sides",
+        "available": true
+      }
+    ]
+  },
   {
     "id": "2412941-kerabu-shack",
     "name": "Kerabu Shack",
     "location": "Mahallah Uthman, Block B",
     "openHours": "9:00 am - 10:00 pm",
-    "sortOrder": 2,
+    "sortOrder": 3,
     "ownerUid": "PVmjg0lMDcQatGA3M7Ekjxou6lq2",
+    "categories": ["Rice", "Sides", "Drinks"],
     "isOpen": true,
     "menu": [
         { 
