@@ -174,6 +174,23 @@
             "available": true 
         }
     ]
- }
+ },
+  {
+    "id": "2416409-warung-selera",
+    "name": "Warung Selera Kita",
+    "location": "Court Salahuddin",
+    "openHours": "7:30 am - 10:30 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2416409-m1", "name": "Nasi Ayam Gepuk", "price": 10.0, "category": "Rice", "available": true },
+      { "id": "2416408-m2", "name": "Nasi Lemak Ayam Goreng", "price": 8.5, "category": "Rice", "available": true },
+      { "id": "2416409-m3", "name": "Roti Sarang Burung", "price": 5.5, "category": "Roti", "available": true },
+      { "id": "2416409-m4", "name": "Roti Canai Banjir", "price": 3.5, "category": "Roti", "available": false },
+      { "id": "2416409-m5", "name": "Mee Goreng Mamak", "price": 6.5, "category": "Noodles", "available": false },
+      { "id": "2416409-m6", "name": "Maggi Goreng Double", "price": 7.0, "category": "Noodles", "available": true },
+      { "id": "2416409-m7", "name": "Teh Tarik", "price": 2.5, "category": "Drinks", "available": true },
+      { "id": "2416409-m8", "name": "Sirap Limau Ais", "price": 3.0, "category": "Drinks", "available": false }
+    ]
+  }
 
 ]
