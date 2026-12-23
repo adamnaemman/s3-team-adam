@@ -45,5 +45,14 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received');
     }
+
+// - Feature: Allergen and halal info owner 2419467
+    match /dishInfo/{dishId} {
+      allow read: if true;
+      allow create: if ownerOf(request.resource.data.shopId);
+      allow update: if ownerOf(resource.data.shopId)
+        && request.resource.data.shopId == resource.data.shopId;
+      allow delete: if ownerOf(resource.data.shopId);
+    }
   }
 }
