@@ -34,7 +34,7 @@
 | Vendor  | vendor-2412941@test.com |
 | Vendor  | vendor-2416409@test.com |
 | Vendor  | vendor-2419467@test.com |
-| Student | student@test.com        |
+| Student | student@test.com        | student1234
 
 ## Tech
 React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)
