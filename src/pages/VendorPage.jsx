@@ -7,6 +7,7 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { subscribeToDishInfo } from '../features/allergen-and-halal-info/dishInfoService.js'
 import DishInfoBadge from '../features/allergen-and-halal-info/DishInfoBadge.jsx'
 import DishInfoEditor from '../features/allergen-and-halal-info/DishInfoEditor.jsx'
+import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
 
 function VendorPage() {
   const { id } = useParams()
@@ -40,6 +41,7 @@ function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <FavouriteButton shopId={id} shopName={vendor.name} />
       <MenuList items={items} />
 
       <div style={{ marginTop: '24px' }}>

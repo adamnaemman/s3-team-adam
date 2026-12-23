@@ -1,4 +1,4 @@
-# AI Usage Log
+# AI Usage Logp
 
 ## 2419467 — Allergen and halal info
 
@@ -9,3 +9,18 @@
 
 -What I changed or rejected: Changed the auth import in `VendorPage.jsx` from a nonexistent `../context/AuthContext.jsx` to the repo's existing `useAuth` hook (`../hooks/useAuth.js`), and updated `firestore.rules` to use the repo's existing `ownerOf(...)` helper instead of 
 `shopOwner(...)`.
+AI Usage Log — s3-team-adam
+
+Each member adds their own entries under their matric. One entry per week: what you asked AI, what you kept, what you changed or rejected.
+
+2418711 — Ahmad Adam Hakimi · Setup lead (Kek Tapak Kuda · Favourites)
+
+Setup (Week 9, Nov–Dec)
+- Asked AI: to check my Firestore rules for the group app (vendors, menu, users, orders), the seed page and the live hooks, and to design the shopOwner(shopId) helper for the group rules.
+- Kept: the rules structure (isAdmin, ownerOf, shopOwner) and the batch orders service. I tested each rule in the Rules Playground before publishing.
+
+Feature: Favourites (v1.0)
+- Asked AI: to help design the data (collection favourites, doc id <uid>_<shopId>, fields studentUid, shopId, shopName, createdAt), the save button, the /favourites page and the rule block.
+- Kept: the service functions (subscribeToMyFavourites, saveFavourite, removeFavourite), the onSnapshot hook pattern from the repo and the rule that lets a student manage only their own favourites while a vendor reads the favourites of their own shop.
+- Changed: I wrote and pasted every file myself and put my matric in the header comment. When my copy-paste lost the backticks in the Link, I replaced the template string with '/vendor/' + fav.shopId so the page stopped crashing.
+- Rejected: storing favourites in localStorage (does not follow the student to another device) and a rule that checks my own uid instead of shopOwner(shopId).
