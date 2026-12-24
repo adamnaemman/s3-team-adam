@@ -51,6 +51,18 @@ service cloud.firestore {
         && resource.data.status == 'Received');
     }
 
+    // Feature: Promotions owner 2412941
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.auth.uid == shopOwner(request.resource.data.shopId);
+      allow update: if signedIn()
+        && request.auth.uid == shopOwner(resource.data.shopId)
+        && request.resource.data.shopId == resource.data.shopId;
+      allow delete: if signedIn()
+        && request.auth.uid == shopOwner(resource.data.shopId);
+    }
+    
     // ── Feature: Favourites · owner 2418711 ──
     match /favourites/{favouriteId} {
       // a student sees their own favourites; a shop's vendor sees what was saved for their shop

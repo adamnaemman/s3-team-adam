@@ -13,3 +13,17 @@ Feature: Favourites (v1.0)
 - Kept: the service functions (subscribeToMyFavourites, saveFavourite, removeFavourite), the onSnapshot hook pattern from the repo and the rule that lets a student manage only their own favourites while a vendor reads the favourites of their own shop.
 - Changed: I wrote and pasted every file myself and put my matric in the header comment. When my copy-paste lost the backticks in the Link, I replaced the template string with '/vendor/' + fav.shopId so the page stopped crashing.
 - Rejected: storing favourites in localStorage (does not follow the student to another device) and a rule that checks my own uid instead of shopOwner(shopId).
+
+2412941 — Amirul Hakeem · Group member (Kerabu Shack · Promotions)
+
+Setup(Week 9)
+- Asked AI: Asked AI to verify each step of the setup instructions especially git commands as to not break the code
+- Kept: I only asked for verification, no coding was made by the AI
+
+Feature: Promotions (v1.0)
+- Asked AI: 
+    - To help design the FavouriteButton.jsx, FavouritesPage.jsx, favouritesService.js in src/features/favourites folder
+    - To help implement my feature in VendorPage.jsx in src/pages  folder
+    - To help resolve conflicts after merging main in my promotions branch
+- Kept: I kept all the code provided
+- Changed: I wrote and pasted the code myself and included my matric no., the feature and the file descripton which contains a brief explanation of what the file does
