@@ -5,6 +5,7 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import PromotionsList from '../features/promotions/PromotionsList.jsx'
 import PromotionForm from '../features/promotions/PromotionForm.jsx'
+import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
 
 function VendorPage() {
   const { id } = useParams()
@@ -40,6 +41,7 @@ function VendorPage() {
         ownerUid={vendor.ownerUid}
         currentUserUid={user?.uid}
       />
+      <FavouriteButton shopId={id} shopName={vendor.name} />
       <MenuList items={items} />
     </section>
   )

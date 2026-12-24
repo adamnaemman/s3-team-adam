@@ -19,6 +19,11 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid == request.auth.uid;
     }
 
+    // 2418711 Add this line
+    function shopOwner(shopId) {
+      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    }
+
     match /vendors/{vendorId} {
       allow read: if true;
       allow create: if isAdmin();
@@ -56,6 +61,26 @@ service cloud.firestore {
         && request.resource.data.shopId == resource.data.shopId;
       allow delete: if signedIn()
         && request.auth.uid == shopOwner(resource.data.shopId);
+    }
+    
+    // ── Feature: Favourites · owner 2418711 ──
+    match /favourites/{favouriteId} {
+      // a student sees their own favourites; a shop's vendor sees what was saved for their shop
+      allow read: if signedIn()
+        && (resource.data.studentUid == request.auth.uid
+          || request.auth.uid == shopOwner(resource.data.shopId));
+      // a signed-in student saves an existing shop as their own favourite
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.shopId is string
+        && exists(/databases/$(database)/documents/vendors/$(request.resource.data.shopId));
+      // only the student who saved it may change it, and the shop cannot change
+      allow update: if signedIn()
+        && resource.data.studentUid == request.auth.uid
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.shopId == resource.data.shopId;
+      // only the student who saved it may remove it
+      allow delete: if signedIn() && resource.data.studentUid == request.auth.uid;
     }
   }
 }
