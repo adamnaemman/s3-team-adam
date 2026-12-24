@@ -2,10 +2,14 @@ import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useAuth } from '../hooks/useAuth.js'
+import PromotionsList from '../features/promotions/PromotionsList.jsx'
+import PromotionForm from '../features/promotions/PromotionForm.jsx'
 
 function VendorPage() {
   const { id } = useParams()
   const { vendor, menu, loading, error } = useVendor(id)
+  const { user } = useAuth()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -26,6 +30,16 @@ function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <PromotionsList
+        shopId={id}
+        ownerUid={vendor.ownerUid}
+        currentUserUid={user?.uid}
+      />
+      <PromotionForm
+        shopId={id}
+        ownerUid={vendor.ownerUid}
+        currentUserUid={user?.uid}
+      />
       <MenuList items={items} />
     </section>
   )

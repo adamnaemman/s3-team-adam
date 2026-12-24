@@ -45,5 +45,17 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received');
     }
+
+    // Feature: Promotions owner 2412941
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.auth.uid == shopOwner(request.resource.data.shopId);
+      allow update: if signedIn()
+        && request.auth.uid == shopOwner(resource.data.shopId)
+        && request.resource.data.shopId == resource.data.shopId;
+      allow delete: if signedIn()
+        && request.auth.uid == shopOwner(resource.data.shopId);
+    }
   }
 }
