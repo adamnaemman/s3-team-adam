@@ -51,6 +51,13 @@ service cloud.firestore {
         && resource.data.status == 'Received');
     }
 
+// - Feature: Allergen and halal info owner 2419467
+    match /dishInfo/{dishId} {
+      allow read: if true;
+      allow create: if ownerOf(request.resource.data.shopId);
+      allow update: if ownerOf(resource.data.shopId)
+        && request.resource.data.shopId == resource.data.shopId;
+      allow delete: if ownerOf(resource.data.shopId);
     // ── Feature: Favourites · owner 2418711 ──
     match /favourites/{favouriteId} {
       // a student sees their own favourites; a shop's vendor sees what was saved for their shop
