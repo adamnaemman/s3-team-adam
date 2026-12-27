@@ -58,6 +58,7 @@ service cloud.firestore {
       allow update: if ownerOf(resource.data.shopId)
         && request.resource.data.shopId == resource.data.shopId;
       allow delete: if ownerOf(resource.data.shopId);
+    }
     // ── Feature: Favourites · owner 2418711 ──
     match /favourites/{favouriteId} {
       // a student sees their own favourites; a shop's vendor sees what was saved for their shop
