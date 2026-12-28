@@ -4,6 +4,8 @@ import { useVendor } from '../hooks/useVendor.js'
 import { useAuth } from '../hooks/useAuth.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import PromotionsList from '../features/promotions/PromotionsList.jsx'
+import PromotionForm from '../features/promotions/PromotionForm.jsx'
 import { subscribeToDishInfo } from '../features/allergen-and-halal-info/dishInfoService.js'
 import DishInfoBadge from '../features/allergen-and-halal-info/DishInfoBadge.jsx'
 import DishInfoEditor from '../features/allergen-and-halal-info/DishInfoEditor.jsx'
@@ -41,6 +43,16 @@ function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <PromotionsList
+        shopId={id}
+        ownerUid={vendor.ownerUid}
+        currentUserUid={user?.uid}
+      />
+      <PromotionForm
+        shopId={id}
+        ownerUid={vendor.ownerUid}
+        currentUserUid={user?.uid}
+      />
       <FavouriteButton shopId={id} shopName={vendor.name} />
       <MenuList items={items} />
 
