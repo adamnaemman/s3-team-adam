@@ -1,3 +1,14 @@
+# AI Usage Logp
+
+## 2419467 — Allergen and halal info
+
+### Week of 23 Dec 2026
+- What I asked AI: Asked for step-by-step guidance to implement the Allergen and halal info feature (`dishInfoService.js`, `DishInfoBadge.jsx`, `DishInfoEditor.jsx`), wire it into `VendorPage.jsx`, write the `firestore.rules` block, and verify the rule in the Firebase Rules Playground.
+
+- What I kept: Kept the Firestore document ID format (`{shopId}_{itemId}`), the service/badge/editor component structure, the `VendorPage.jsx` wiring, and the Rules Playground allowed/denied test workflow.
+
+-What I changed or rejected: Changed the auth import in `VendorPage.jsx` from a nonexistent `../context/AuthContext.jsx` to the repo's existing `useAuth` hook (`../hooks/useAuth.js`), and updated `firestore.rules` to use the repo's existing `ownerOf(...)` helper instead of 
+`shopOwner(...)`.
 AI Usage Log — s3-team-adam
 
 Each member adds their own entries under their matric. One entry per week: what you asked AI, what you kept, what you changed or rejected.
@@ -22,7 +33,7 @@ Setup(Week 9)
 
 Feature: Promotions (v1.0)
 - Asked AI: 
-    - To help design the FavouriteButton.jsx, FavouritesPage.jsx, favouritesService.js in src/features/favourites folder
+    - To help design the PromotionForm.jsx, PromotionsList.jsx, promotionsService.js in src/features/promotions folder
     - To help implement my feature in VendorPage.jsx in src/pages  folder
     - To help resolve conflicts after merging main in my promotions branch
 - Kept: I kept all the code provided
