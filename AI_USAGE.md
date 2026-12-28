@@ -38,3 +38,13 @@ Feature: Promotions (v1.0)
     - To help resolve conflicts after merging main in my promotions branch
 - Kept: I kept all the code provided
 - Changed: I wrote and pasted the code myself and included my matric no., the feature and the file descripton which contains a brief explanation of what the file does
+
+
+## 2416409 — Aqil Shahmie bin Mohd Bashir · Group member (Warung Selera Kita · Ratings and Reviews)
+
+- **Setup & Git:** Used AI (Gemini) to resolve branch naming typos (`feature-rating-reviews` / `feature-reatings-and-reviews` → `feature-ratings-and-reviews`), fix a `git push` flag typo (`credential.helmper` → `credential.helper`), and handle syncing `feature-ratings-and-reviews` with `origin/main` while preserving local edits in `firestore.rules` and `src/pages/VendorPage.jsx`.
+- **Feature & Error Debugging:**
+  - **`ReferenceError: user is not defined` in `src/pages/VendorPage.jsx`:** AI identified that `user` was passed to `<ReviewList>` and `<ReviewForm>` without being imported; fixed by importing `useAuth` from `../hooks/useAuth.js` and adding `const { user } = useAuth()`.
+  - **`Missing or insufficient permissions.` on reviews read/write:** AI confirmed this occurred because the new `match /reviews/{reviewId}` rule was not yet deployed to the live `s3-team-adam` Firestore project, and advised testing it locally in the Firebase Rules Playground **without publishing** so the Setup lead (`2418711`) can deploy from `main` after PR #16 is merged.
+  - **Firestore Rules Playground setup:** AI guided simulating `create` on `reviews/test-review` by adding the required document data fields (`studentUid`, `shopId`, `rating`) to produce both the Allowed and Denied screenshots (`docs/ratings-rule-allowed.png` and `docs/ratings-rule-denied.png`).
+  - **PR #16 alignment:** Renamed `src/features/rating-reviews` to `src/features/rating-and-reviews`, updated the imports and component wiring in `VendorPage.jsx`, and updated the `firestore.rules` block (`ownerOf()`, `affectedKeys().hasOnly(['vendorReply'])`, `isAdmin()` delete).

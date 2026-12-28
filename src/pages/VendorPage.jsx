@@ -10,6 +10,8 @@ import { subscribeToDishInfo } from '../features/allergen-and-halal-info/dishInf
 import DishInfoBadge from '../features/allergen-and-halal-info/DishInfoBadge.jsx'
 import DishInfoEditor from '../features/allergen-and-halal-info/DishInfoEditor.jsx'
 import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
+import ReviewList from '../features/rating-and-reviews/ReviewList.jsx'
+import ReviewForm from '../features/rating-and-reviews/ReviewForm.jsx'
 
 function VendorPage() {
   const { id } = useParams()
@@ -72,6 +74,8 @@ function VendorPage() {
           </div>
         ))}
       </div>
+      <ReviewList shopId={id} user={user} vendorOwnerUid={vendor.ownerUid} />
+        {user && <ReviewForm shopId={id} user={user} />}
     </section>
   )
 }
