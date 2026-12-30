@@ -70,5 +70,15 @@ service cloud.firestore {
       // only the student who saved it may remove it
       allow delete: if signedIn() && resource.data.studentUid == request.auth.uid;
     }
+
+    // Feature: Opening Hours — owner 2411639
+    match /openingHours/{shopId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.auth.uid == shopOwner(shopId)
+        && request.resource.data.shopId == shopId;
+      allow delete: if signedIn()
+        && request.auth.uid == shopOwner(shopId);
+    }
   }
 }

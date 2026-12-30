@@ -3,6 +3,8 @@ import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
+import OpeningHours from '../features/opening-hours/OpeningHours';
+import HoursEditor from '../features/opening-hours/HoursEditor';
 
 function VendorPage() {
   const { id } = useParams()
@@ -28,6 +30,8 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <FavouriteButton shopId={id} shopName={vendor.name} />
+      <OpeningHours shopId={id} />
+      <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />
       <MenuList items={items} />
     </section>
   )
