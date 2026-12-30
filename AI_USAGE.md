@@ -50,16 +50,31 @@ Feature: Promotions (v1.0)
   - **PR #16 alignment:** Renamed `src/features/rating-reviews` to `src/features/rating-and-reviews`, updated the imports and component wiring in `VendorPage.jsx`, and updated the `firestore.rules` block (`ownerOf()`, `affectedKeys().hasOnly(['vendorReply'])`, `isAdmin()` delete).
 
 
-2411639 - Amer Haziq bin Hiswandi (Nasi Beriani Gam Power · Opening Hours)
+2411639 - Amer Haziq bin Hiswandi · Group Member (Nasi Beriani Gam Power · Opening Hours)
 
+Setup:
+- Asked AI: to guide on how to pull from the main and to create a branch
+- Kept: Only git coding to copy from the main branch code was used in the terminal
+
+Feature: Opening Hours (v1.0)
 - Asked AI: where to place `<OpeningHours />` and `<HoursEditor />` inside `VendorPage.jsx`.
-
 - Kept: Placed both components directly below `<FavouriteButton />` and above `<MenuList items={items} />` so the vendor header info stays grouped together before the menu list.
 
 - Asked AI: Troubleshot a Vite `UNRESOLVED_IMPORT` build error for `AuthProvider` in `HoursEditor.jsx` and verified the `npm run build` output.
-
 - Kept: Fixed the `useAuth` import path in `HoursEditor.jsx` by matching the repo's actual path (from `FavouriteButton.jsx`), confirmed the production build succeeded (`built in 650ms`), and ignored the non-blocking Vite 500 kB chunk-size warning.
 
 - Asked AI: Diagnosed Firestore permission errors (`Missing or insufficient permissions.` and `Failed to load opening hours.`) when testing locally before the rule was deployed to `main`.
-
 - Kept: Left the `openingHours` rule unpublished in the Firebase Console (for the Setup lead `2418711` to deploy from `main`), verified the UI permission logic worked across logged-out, other-vendor (`Kek Tapak Kuda`), and own-vendor (`Nasi Beriani Gam Power`) views, and tested the rule using the Rules Playground.
+
+Feature: Opening Hours (v1.1)
+- Asked AI: whether to cancel/close the existing pull request before pushing the updates.
+- Kept: Kept the existing pull request open on `feature-opening-hours`
+
+- Asked AI to help troubleshoot:
+ ~ `git merge origin` aborting due to uncommitted local changes
+ ~ merge conflicts in `AI_USAGE.md`, `firestore.rules` and `src/pages/VendorPage.jsx`
+ ~ the `git: 'manager' is not a git command` push error.
+- Kept:
+ ~ Synced with `origin/main` by committing local edits first
+ ~ running `git merge origin/main`
+ ~ keeping both origin and my feature's side across the 3 conflicting files

@@ -71,6 +71,12 @@ service cloud.firestore {
         && request.resource.data.shopId == resource.data.shopId;
       allow delete: if ownerOf(resource.data.shopId);
     }
+
+    // Feature: Opening Hours — owner 2411639
+    match /openingHours/{shopId} {
+      allow read: if true;
+      allow write: if isAdmin() || ownerOf(shopId);
+    }
     
     // ── Feature: Favourites · owner 2418711 ──
     match /favourites/{favouriteId} {
@@ -107,16 +113,6 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vendorReply']));
       allow delete: if isAdmin();
     
-    }
-
-    // Feature: Opening Hours — owner 2411639
-    match /openingHours/{shopId} {
-      allow read: if true;
-      allow create, update: if signedIn()
-        && request.auth.uid == shopOwner(shopId)
-        && request.resource.data.shopId == shopId;
-      allow delete: if signedIn()
-        && request.auth.uid == shopOwner(shopId);
     }
   }
 }

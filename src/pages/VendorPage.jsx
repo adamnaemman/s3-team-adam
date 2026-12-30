@@ -57,9 +57,10 @@ function VendorPage() {
         ownerUid={vendor.ownerUid}
         currentUserUid={user?.uid}
       />
-      <FavouriteButton shopId={id} shopName={vendor.name} />
       <OpeningHours shopId={id} />
+        {isOwner && <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />}
       <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />
+      <FavouriteButton shopId={id} shopName={vendor.name} />
       <MenuList items={items} />
 
       <div style={{ marginTop: '24px' }}>
