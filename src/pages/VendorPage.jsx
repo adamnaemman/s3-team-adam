@@ -59,7 +59,6 @@ function VendorPage() {
       />
       <OpeningHours shopId={id} />
         {isOwner && <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />}
-      <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />
       <FavouriteButton shopId={id} shopName={vendor.name} />
       <MenuList items={items} />
 
