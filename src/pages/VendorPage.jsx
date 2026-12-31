@@ -46,7 +46,7 @@ function VendorPage() {
     <section>
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
-      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <p className="muted">{vendor.location}</p>
       <PromotionsList
         shopId={id}
         ownerUid={vendor.ownerUid}
