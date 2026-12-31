@@ -12,6 +12,8 @@ import DishInfoEditor from '../features/allergen-and-halal-info/DishInfoEditor.j
 import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
 import ReviewList from '../features/rating-and-reviews/ReviewList.jsx'
 import ReviewForm from '../features/rating-and-reviews/ReviewForm.jsx'
+import OpeningHours from '../features/opening-hours/OpeningHours';
+import HoursEditor from '../features/opening-hours/HoursEditor';
 
 function VendorPage() {
   const { id } = useParams()
@@ -55,6 +57,9 @@ function VendorPage() {
         ownerUid={vendor.ownerUid}
         currentUserUid={user?.uid}
       />
+      <OpeningHours shopId={id} />
+        {isOwner && <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />}
+      <HoursEditor shopId={id} ownerUid={vendor.ownerUid} />
       <FavouriteButton shopId={id} shopName={vendor.name} />
       <MenuList items={items} />
 
