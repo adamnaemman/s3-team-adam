@@ -25,6 +25,22 @@ Feature: Favourites (v1.0)
 - Changed: I wrote and pasted every file myself and put my matric in the header comment. When my copy-paste lost the backticks in the Link, I replaced the template string with '/vendor/' + fav.shopId so the page stopped crashing.
 - Rejected: storing favourites in localStorage (does not follow the student to another device) and a rule that checks my own uid instead of shopOwner(shopId).
 
+Feature: PWA setup (v1.1)
+- Asked AI: to set up vite-plugin-pwa in vite.config.js (registerType
+  autoUpdate, manifest name/short_name/theme_color, /icon-192.png +
+  /icon-512.png, navigateFallback '/index.html'), add my Favourites
+  runtimeCaching block, and switch src/firebase.js to initializeFirestore
+  with persistentLocalCache + persistentMultipleTabManager.
+- Kept: the guide section 6 vite.config.js template, the icons copied from
+  my individual lab app, and the caching route pointed at
+  /api/vendors.json.
+- Changed: used /api/vendors.json instead of the /favourites page route
+  because navigateFallback answers page navigations first; verified the
+  service worker and manifest in DevTools and took docs/pwa-manifest.png
+  and docs/pwa-offline.png.
+- Rejected: a custom Install button in Header.jsx, since Chrome shows the
+  install icon on its own once the manifest and service worker exist.
+
 2412941 — Amirul Hakeem · Group member (Kerabu Shack · Promotions)
 
 Setup(Week 9)
