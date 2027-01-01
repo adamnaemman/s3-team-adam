@@ -25,6 +25,12 @@ export default defineConfig({
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'favourites-vendors' },
         },
+        // ── Feature: Promotions · owner 2412941 ──
+        {
+          urlPattern: /\/api\/vendors\.json$/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'promotions-vendors' },
+        },
         // ── Feature: Allergen and Halal Info · owner 2419467 ──
         {
           urlPattern: /\/api\/vendors\.json$/,
