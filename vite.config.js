@@ -37,6 +37,12 @@ export default defineConfig({
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'allergen-vendors' },
         },
+         // ── Feature: Ratings and Reviews · owner 2416409 ──
+        {
+          urlPattern: /\/api\/vendors\.json$/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'ratings-vendors' },
+        },
       ],
     },
   })],
