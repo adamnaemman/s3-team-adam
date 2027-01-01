@@ -37,6 +37,12 @@ export default defineConfig({
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'allergen-vendors' },
         },
+         // ── Feature: Opening Hours · owner 2411639 ──
+        {
+          urlPattern: /\/api\/vendors\.json$/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'opening-hours-vendors' },
+        },
       ],
     },
   })],
